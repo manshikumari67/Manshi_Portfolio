@@ -1,0 +1,70 @@
+@import "tailwindcss";
+
+/* body {
+  background:
+    radial-gradient(circle at 20% 20%, rgba(168, 85, 247, 0.15), transparent 40%),
+    radial-gradient(circle at 80% 80%, rgba(139, 92, 246, 0.12), transparent 40%),
+    linear-gradient(180deg, #07030f 0%, #0b0618 50%, #07030f 100%);
+  color: #e5e7eb;
+  min-height: 100vh;
+}  */
+
+body {
+  position: relative;
+  min-height: 100vh;
+  background:
+    radial-gradient(circle at 20% 20%, rgba(168, 85, 247, 0.15), transparent 40%),
+    radial-gradient(circle at 80% 80%, rgba(139, 92, 246, 0.12), transparent 40%),
+    linear-gradient(180deg, #07030f 0%, #0b0618 50%, #07030f 100%);
+  color: #e5e7eb;
+  overflow-x: hidden;
+}
+
+/* ✨ DOTS LAYER (VISIBLE NOW) */
+body::after {
+  content: "";
+  position: fixed;
+  inset: 0;
+  background-image:
+    radial-gradient(rgba(255, 255, 255, 0.35) 1px, transparent 1px);
+  background-size: 26px 26px;
+  opacity: 0.22;   /* dots subtle but visible */
+  pointer-events: none;
+  z-index: 1;
+}
+
+
+
+
+@keyframes float-slow {
+  0% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-10px);
+  }
+  100% {
+    transform: translateY(0px);
+  }
+}
+
+.animate-float-slow {
+  animation: float-slow 7s ease-in-out infinite;
+}
+
+/* subtle 3D tilt for project images */
+.tilt-card {
+  transform: perspective(1200px) rotateY(-10deg) rotateX(2deg);
+  transition: transform 0.6s ease, box-shadow 0.6s ease;
+}
+
+.tilt-card:hover {
+  transform: perspective(1200px) rotateY(-4deg) rotateX(0deg) translateY(-6px);
+}
+
+/* disable tilt on small screens */
+@media (max-width: 768px) {
+  .tilt-card {
+    transform: none;
+  }
+}
