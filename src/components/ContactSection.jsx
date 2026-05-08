@@ -24,14 +24,14 @@ const ContactSection = () => {
 
     {
       name: "LinkedIn",
-      href: "https://www.linkedin.com/in/manshi-kumari-15742b283/",
+      href: "https://www.linkedin.com/in/manshikumari91/",
       icon: FaLinkedin,
       label: "Connect with me",
     },
 
     {
       name: "Resume",
-      href: "/resume.pdf",
+      href: "/Manshi_Kumari_Resume.pdf",
       icon: FaFileAlt,
       label: "Download CV",
     },

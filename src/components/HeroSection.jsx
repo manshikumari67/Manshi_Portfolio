@@ -210,7 +210,7 @@ const HeroSection = () => {
             </a>
 
             <a
-              href="/resume.pdf"
+              href="/Manshi_Kumari_Resume.pdf"
               target="_blank"
               className="
                 px-5
