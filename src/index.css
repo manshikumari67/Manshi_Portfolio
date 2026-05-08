@@ -1,48 +1,118 @@
 @import "tailwindcss";
 
-/* body {
-  background:
-    radial-gradient(circle at 20% 20%, rgba(168, 85, 247, 0.15), transparent 40%),
-    radial-gradient(circle at 80% 80%, rgba(139, 92, 246, 0.12), transparent 40%),
-    linear-gradient(180deg, #07030f 0%, #0b0618 50%, #07030f 100%);
-  color: #e5e7eb;
-  min-height: 100vh;
-}  */
+/* ===============================
+   GLOBAL THEME
+================================= */
+
+:root {
+  --bg-primary: #050505;
+  --bg-secondary: #0d0d0d;
+  --bg-card: rgba(255, 255, 255, 0.04);
+
+  --text-primary: #ffffff;
+  --text-secondary: #a1a1aa;
+
+  --border-color: rgba(255, 255, 255, 0.08);
+
+  --glow-white: rgba(255, 255, 255, 0.08);
+  --shadow-dark: rgba(0, 0, 0, 0.6);
+}
+
+/* ===============================
+   BODY
+================================= */
 
 body {
   position: relative;
   min-height: 100vh;
-  background:
-    radial-gradient(circle at 20% 20%, rgba(168, 85, 247, 0.15), transparent 40%),
-    radial-gradient(circle at 80% 80%, rgba(139, 92, 246, 0.12), transparent 40%),
-    linear-gradient(180deg, #07030f 0%, #0b0618 50%, #07030f 100%);
-  color: #e5e7eb;
   overflow-x: hidden;
+
+  background:
+    radial-gradient(circle at top left,
+      rgba(255,255,255,0.06),
+      transparent 30%),
+
+    radial-gradient(circle at bottom right,
+      rgba(255,255,255,0.04),
+      transparent 30%),
+
+    linear-gradient(
+      180deg,
+      #000000 0%,
+      #050505 25%,
+      #0a0a0a 55%,
+      #050505 80%,
+      #000000 100%
+    );
+
+  color: var(--text-primary);
+
+  font-family: "Inter", sans-serif;
 }
 
-/* ✨ DOTS LAYER (VISIBLE NOW) */
+/* ===============================
+   CINEMATIC GRID OVERLAY
+================================= */
+
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+
+  background-image:
+    linear-gradient(rgba(255,255,255,0.03) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255,255,255,0.03) 1px, transparent 1px);
+
+  background-size: 80px 80px;
+
+  mask-image: radial-gradient(circle at center, black 30%, transparent 90%);
+  opacity: 0.5;
+
+  pointer-events: none;
+  z-index: 0;
+}
+
+/* ===============================
+   NOISE / GRAIN EFFECT
+================================= */
+
 body::after {
   content: "";
   position: fixed;
   inset: 0;
+
   background-image:
-    radial-gradient(rgba(255, 255, 255, 0.35) 1px, transparent 1px);
-  background-size: 26px 26px;
-  opacity: 0.22;   /* dots subtle but visible */
+    url("https://www.transparenttextures.com/patterns/asfalt-dark.png");
+
+  opacity: 0.12;
+  mix-blend-mode: soft-light;
+
   pointer-events: none;
   z-index: 1;
 }
 
+/* ===============================
+   SECTION SPACING
+================================= */
 
+section {
+  position: relative;
+  z-index: 2;
+}
 
+/* ===============================
+   FLOAT ANIMATION
+================================= */
 
 @keyframes float-slow {
   0% {
     transform: translateY(0px);
   }
+
   50% {
     transform: translateY(-10px);
   }
+
   100% {
     transform: translateY(0px);
   }
@@ -52,19 +122,150 @@ body::after {
   animation: float-slow 7s ease-in-out infinite;
 }
 
-/* subtle 3D tilt for project images */
+/* ===============================
+   CINEMATIC CARD
+================================= */
+
+.glass-card {
+  background: var(--bg-card);
+
+  backdrop-filter: blur(18px);
+
+  border: 1px solid var(--border-color);
+
+  box-shadow:
+    0 10px 30px var(--shadow-dark),
+    inset 0 1px 1px rgba(255,255,255,0.04);
+
+  border-radius: 24px;
+
+  transition:
+    transform 0.5s ease,
+    border-color 0.5s ease,
+    box-shadow 0.5s ease;
+}
+
+.glass-card:hover {
+  transform: translateY(-8px);
+
+  border-color: rgba(255,255,255,0.16);
+
+  box-shadow:
+    0 20px 60px rgba(0,0,0,0.8),
+    0 0 30px rgba(255,255,255,0.05);
+}
+
+/* ===============================
+   3D TILT EFFECT
+================================= */
+
 .tilt-card {
-  transform: perspective(1200px) rotateY(-10deg) rotateX(2deg);
-  transition: transform 0.6s ease, box-shadow 0.6s ease;
+  transform:
+    perspective(1400px)
+    rotateY(-8deg)
+    rotateX(3deg);
+
+  transition:
+    transform 0.6s ease,
+    box-shadow 0.6s ease;
 }
 
 .tilt-card:hover {
-  transform: perspective(1200px) rotateY(-4deg) rotateX(0deg) translateY(-6px);
+  transform:
+    perspective(1400px)
+    rotateY(-2deg)
+    rotateX(0deg)
+    translateY(-8px);
 }
 
-/* disable tilt on small screens */
+/* ===============================
+   CINEMATIC BUTTON
+================================= */
+
+.btn-cinematic {
+  position: relative;
+
+  padding: 14px 28px;
+
+  border-radius: 999px;
+
+  background: linear-gradient(
+    135deg,
+    #ffffff,
+    #d4d4d8
+  );
+
+  color: #000;
+
+  font-weight: 600;
+
+  overflow: hidden;
+
+  transition: all 0.4s ease;
+}
+
+.btn-cinematic:hover {
+  transform: translateY(-3px) scale(1.02);
+
+  box-shadow:
+    0 10px 30px rgba(255,255,255,0.18);
+}
+
+/* ===============================
+   TEXT STYLES
+================================= */
+
+.heading-gradient {
+  background: linear-gradient(
+    180deg,
+    #ffffff 0%,
+    #a1a1aa 100%
+  );
+
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.subtext {
+  color: var(--text-secondary);
+}
+
+/* ===============================
+   SCROLLBAR
+================================= */
+
+::-webkit-scrollbar {
+  width: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: #050505;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #2a2a2a;
+  border-radius: 999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #525252;
+}
+
+/* ===============================
+   MOBILE OPTIMIZATION
+================================= */
+
 @media (max-width: 768px) {
+
+  body::before {
+    background-size: 50px 50px;
+  }
+
   .tilt-card {
+    transform: none;
+  }
+
+  .glass-card:hover {
     transform: none;
   }
 }
