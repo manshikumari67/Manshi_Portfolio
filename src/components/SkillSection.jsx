@@ -1,4 +1,5 @@
 import { motion } from "framer-motion";
+import { DURATION, EASE } from "../utils/animations";
 
 import {
   FaHtml5,
@@ -178,55 +179,44 @@ const SkillCard = ({ icon, name, color, index }) => (
     initial={{ opacity: 0, y: 40 }}
     whileInView={{ opacity: 1, y: 0 }}
     transition={{
-      duration: 0.5,
+      duration: DURATION,
       delay: index * 0.05,
+      ease: EASE,
     }}
     viewport={{ once: false }}
     whileHover={{
-      y: -8,
-      scale: 1.03,
+      y: -6,
+      scale: 1.02,
     }}
     className="
       group
       relative
       overflow-hidden
-
       rounded-[28px]
-
       border
       border-white/10
-
       bg-white/[0.03]
       backdrop-blur-2xl
-
       min-h-[170px]
-
       flex
       flex-col
       items-center
       justify-center
-
       transition-all
       duration-500
-
       shadow-[0_10px_40px_rgba(0,0,0,0.5)]
-
       hover:border-white/20
     "
   >
-
     {/* HOVER LIGHT */}
     <div
       className={`
         absolute
         inset-0
-
         opacity-0
         group-hover:opacity-100
-
-        transition-all
+        transition-opacity
         duration-500
-
         blur-3xl
 
         ${
@@ -255,10 +245,8 @@ const SkillCard = ({ icon, name, color, index }) => (
         absolute
         top-0
         left-0
-
         w-full
         h-[1px]
-
         bg-gradient-to-r
         from-transparent
         via-white/30
@@ -271,15 +259,11 @@ const SkillCard = ({ icon, name, color, index }) => (
       className={`
         relative
         z-10
-
         text-6xl
         mb-6
-
         transition-all
         duration-500
-
         group-hover:scale-110
-
         ${color}
       `}
     >
@@ -291,22 +275,17 @@ const SkillCard = ({ icon, name, color, index }) => (
       className="
         relative
         z-10
-
         text-sm
         uppercase
         tracking-[0.25em]
-
         text-zinc-400
-
         transition-all
         duration-500
-
         group-hover:text-white
       "
     >
       {name}
     </p>
-
   </motion.div>
 );
 
@@ -323,17 +302,15 @@ const SkillSection = () => {
         overflow-hidden
       "
     >
-
       <div className="max-w-7xl mx-auto relative z-10">
 
         {/* HEADING */}
         <motion.div
           initial={{ opacity: 0, y: 40 }}
           whileInView={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.7 }}
+          transition={{ duration: DURATION, ease: EASE }}
           viewport={{ once: false }}
         >
-
           <span
             className="
               text-white/70
@@ -361,33 +338,30 @@ const SkillSection = () => {
               Arsenal
             </span>
           </h2>
-
         </motion.div>
 
         {/* CORE CONCEPTS */}
         <motion.div
           initial={{ opacity: 0, y: 40 }}
           whileInView={{ opacity: 1, y: 0 }}
-          transition={{ delay: 0.2 }}
+          transition={{
+            delay: 0.2,
+            duration: DURATION,
+            ease: EASE,
+          }}
           viewport={{ once: false }}
           className="
             mt-16
             mb-20
-
             rounded-[30px]
-
             border
             border-white/10
-
             bg-white/[0.03]
             backdrop-blur-2xl
-
             p-8
-
             shadow-[0_20px_80px_rgba(0,0,0,0.45)]
           "
         >
-
           <h3
             className="
               text-xl
@@ -400,7 +374,6 @@ const SkillSection = () => {
           </h3>
 
           <div className="flex flex-wrap gap-4">
-
             {coreConcepts.map((item, index) => (
               <motion.div
                 key={index}
@@ -411,20 +384,14 @@ const SkillSection = () => {
                 className="
                   px-5
                   py-3
-
                   rounded-full
-
                   border
                   border-white/10
-
                   bg-black/40
-
                   text-zinc-300
                   text-sm
-
-                  transition-all
+                  transition-transform
                   duration-300
-
                   hover:border-white/20
                   hover:text-white
                 "
@@ -432,26 +399,24 @@ const SkillSection = () => {
                 {item}
               </motion.div>
             ))}
-
           </div>
-
         </motion.div>
 
         {/* SKILL SECTIONS */}
         <div className="space-y-24">
-
           {skills.map((section, sectionIndex) => (
             <motion.div
               key={sectionIndex}
               initial={{ opacity: 0, y: 50 }}
               whileInView={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.7 }}
+              transition={{
+                duration: DURATION,
+                ease: EASE,
+              }}
               viewport={{ once: false }}
             >
-
               {/* TITLE */}
               <div className="mb-10">
-
                 <h3
                   className="
                     text-3xl
@@ -467,13 +432,11 @@ const SkillSection = () => {
                     mt-3
                     w-24
                     h-[2px]
-
                     bg-gradient-to-r
                     from-white
                     to-transparent
                   "
                 />
-
               </div>
 
               {/* GRID */}
@@ -487,7 +450,6 @@ const SkillSection = () => {
                   gap-6
                 "
               >
-
                 {section.items.map((skill, index) => (
                   <SkillCard
                     key={index}
@@ -497,19 +459,14 @@ const SkillSection = () => {
                     index={index}
                   />
                 ))}
-
               </div>
-
             </motion.div>
           ))}
-
         </div>
-
       </div>
 
       {/* BOTTOM LINE */}
       <div className="mt-16 h-px bg-gradient-to-r from-transparent via-white/30 to-transparent" />
-
     </section>
   );
 };

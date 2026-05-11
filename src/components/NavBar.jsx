@@ -1,5 +1,6 @@
 import { motion } from "framer-motion";
 import { useEffect, useState } from "react";
+import { DURATION, EASE } from "../utils/animations";
 
 import ScrollProgress from "./ScrollProgress";
 
@@ -19,48 +20,43 @@ const NavBar = () => {
   ];
 
   useEffect(() => {
+    // Throttle expensive scroll handling via requestAnimationFrame
+    let ticking = false;
+
     const handleScroll = () => {
-      setScrolled(window.scrollY > 40);
+      if (ticking) return;
 
-      let currentSection = "";
+      ticking = true;
+      window.requestAnimationFrame(() => {
+        const y = window.scrollY;
 
-      navItems.forEach((id) => {
-        const section =
-          document.getElementById(id);
+        setScrolled(y > 40);
 
-        if (!section) return;
+        let currentSection = "";
 
-        const offsetTop = section.offsetTop;
-        const offsetHeight =
-          section.offsetHeight;
+        navItems.forEach((id) => {
+          const section = document.getElementById(id);
+          if (!section) return;
 
-        if (
-          window.scrollY >=
-          offsetTop - 220 &&
-          window.scrollY <
-          offsetTop +
-          offsetHeight -
-          220
-        ) {
-          currentSection = id;
-        }
+          const offsetTop = section.offsetTop;
+          const offsetHeight = section.offsetHeight;
+
+          if (y >= offsetTop - 220 && y < offsetTop + offsetHeight - 220) {
+            currentSection = id;
+          }
+        });
+
+        setActiveSection(currentSection);
+
+        ticking = false;
       });
-
-      setActiveSection(currentSection);
     };
 
     handleScroll();
 
-    window.addEventListener(
-      "scroll",
-      handleScroll
-    );
+    window.addEventListener("scroll", handleScroll, { passive: true });
 
-    return () =>
-      window.removeEventListener(
-        "scroll",
-        handleScroll
-      );
+    return () => window.removeEventListener("scroll", handleScroll);
   }, []);
 
   const scrollToSection = (e, id) => {
@@ -80,17 +76,9 @@ const NavBar = () => {
       <ScrollProgress />
 
       <motion.nav
-        initial={{
-          y: -80,
-          opacity: 0,
-        }}
-        animate={{
-          y: 0,
-          opacity: 1,
-        }}
-        transition={{
-          duration: 0.6,
-        }}
+        initial={{ y: -80, opacity: 0 }}
+        animate={{ y: 0, opacity: 1 }}
+        transition={{ duration: DURATION, ease: EASE }}
         className="
           fixed
           top-5
@@ -104,6 +92,7 @@ const NavBar = () => {
         "
       >
         <div
+          style={{ willChange: "transform, opacity, background-color" }}
           className={`
             flex
             items-center
@@ -120,19 +109,12 @@ const NavBar = () => {
             border
             border-white/10
 
-            transition-all
-            duration-500
+            transition-colors
+            duration-600
 
             ${scrolled
-              ? `
-                  bg-black/75
-                  backdrop-blur-2xl
-                  shadow-[0_10px_40px_rgba(0,0,0,0.7)]
-                `
-              : `
-                  bg-black/40
-                  backdrop-blur-xl
-                `
+              ? `bg-black/75 shadow-[0_10px_40px_rgb(0,0,0,0.7)]`
+              : `bg-black/40`
             }
           `}
         >
@@ -226,11 +208,7 @@ const NavBar = () => {
 
                       shadow-[0_0_15px_rgba(168,85,247,0.6)]
                     "
-                      transition={{
-                        type: "spring",
-                        stiffness: 350,
-                        damping: 30,
-                      }}
+                      transition={{ type: "tween", duration: 0.55, ease: EASE }}
                     />
                   )}
               </a>
@@ -281,7 +259,7 @@ const NavBar = () => {
           initial={{ opacity: 0, y: -8 }}
           animate={{ opacity: 1, y: 0 }}
           exit={{ opacity: 0, y: -8 }}
-          transition={{ duration: 0.18 }}
+          transition={{ duration: DURATION, ease: EASE }}
           className="
             fixed
             top-20

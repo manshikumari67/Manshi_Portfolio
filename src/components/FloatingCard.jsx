@@ -16,7 +16,7 @@ const FloatingCard = () => {
         flex
         items-center
         justify-center
-        animate-float-slow
+        md:animate-float-slow
       "
     >
 
@@ -38,6 +38,7 @@ const FloatingCard = () => {
 
           shadow-[0_20px_80px_rgba(0,0,0,0.75)]
         "
+        style={{ willChange: "transform, opacity" }}
       >
 
         {/* SIDE LIGHT LINE */}
@@ -180,10 +181,11 @@ const FloatingCard = () => {
 
           tilt-card
 
-          hover:scale-[1.02]
-          transition-all
+          hover:scale-[1.01]
+          transition-transform
           duration-500
         "
+        style={{ willChange: "transform, opacity" }}
       />
 
     </div>

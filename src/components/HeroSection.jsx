@@ -2,6 +2,7 @@ import { motion } from "framer-motion";
 import { FaArrowRight } from "react-icons/fa";
 import FloatingCard from "./FloatingCard";
 import { TypeAnimation } from "react-type-animation";
+import { DURATION, DURATION_LONG, EASE } from "../utils/animations";
 
 const HeroSection = () => {
 
@@ -67,7 +68,7 @@ const HeroSection = () => {
         <motion.div
           initial={{ opacity: 0, y: 40 }}
           animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.7 }}
+          transition={{ duration: DURATION, ease: EASE }}
         >
 
           {/* SMALL TAG */}
@@ -303,9 +304,9 @@ const HeroSection = () => {
 
         {/* RIGHT */}
         <motion.div
-          initial={{ opacity: 0, scale: 0.9 }}
+          initial={{ opacity: 0, scale: 0.98 }}
           animate={{ opacity: 1, scale: 1 }}
-          transition={{ duration: 0.8 }}
+          transition={{ duration: DURATION_LONG, ease: EASE }}
           className="
             flex
             justify-center

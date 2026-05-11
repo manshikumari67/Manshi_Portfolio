@@ -1,5 +1,6 @@
 import { useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
+import { DURATION, DURATION_LONG, EASE } from "../utils/animations";
 import CareerPathAI from "../image/CareerPath_AI.png";
 import AquaVeda from "../image/AquaVeda.png";
 import HireNext from "../image/HireNext.png";
@@ -166,7 +167,7 @@ const ProjectsSection = () => {
         <motion.div
           initial={{ opacity: 0, y: 40 }}
           whileInView={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.7 }}
+          transition={{ duration: DURATION, ease: EASE }}
           viewport={{ once: false }}
           className="text-center mb-24"
         >
@@ -217,7 +218,7 @@ const ProjectsSection = () => {
               key={project.title}
               initial={{ opacity: 0, y: 60 }}
               whileInView={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.7 }}
+              transition={{ duration: DURATION, ease: EASE }}
               viewport={{ once: false }}
               className="
                 grid
@@ -230,7 +231,7 @@ const ProjectsSection = () => {
 
               {/* IMAGE */}
               <motion.div
-                whileHover={{ y: -8 }}
+                whileHover={{ y: -6 }}
                 className={`
                   group
                   relative
@@ -259,7 +260,7 @@ const ProjectsSection = () => {
                     opacity-0
                     group-hover:opacity-100
 
-                    transition-all
+                    transition-opacity
                     duration-700
 
                     bg-gradient-to-br
@@ -276,10 +277,10 @@ const ProjectsSection = () => {
                     w-full
                     aspect-video
                     object-center
-                    transition-all
+                    transition-transform
                     duration-700
 
-                    group-hover:scale-105
+                    group-hover:scale-[1.03]
                   "
                 />
 
@@ -486,6 +487,7 @@ const ProjectsSection = () => {
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
+            transition={{ duration: DURATION, ease: EASE }}
             className="
               fixed
               inset-0
@@ -503,9 +505,10 @@ const ProjectsSection = () => {
           >
 
             <motion.div
-              initial={{ y: 40, opacity: 0 }}
-              animate={{ y: 0, opacity: 1 }}
-              exit={{ y: 40, opacity: 0 }}
+              initial={{ y: 20, opacity: 0, scale: 0.99 }}
+              animate={{ y: 0, opacity: 1, scale: 1 }}
+              exit={{ y: 20, opacity: 0, scale: 0.995 }}
+              transition={{ duration: DURATION, ease: EASE }}
               className="
                 relative
                 mt-28

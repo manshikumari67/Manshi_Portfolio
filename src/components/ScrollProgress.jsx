@@ -1,7 +1,14 @@
-import { motion, useScroll } from "framer-motion";
+import { motion, useScroll, useSpring } from "framer-motion";
 
 export default function ScrollProgress() {
   const { scrollYProgress } = useScroll();
+
+  // Smooth the raw progress using a damped spring to avoid jitter
+  const smooth = useSpring(scrollYProgress, {
+    stiffness: 220,
+    damping: 40,
+    mass: 0.25,
+  });
 
   return (
     <motion.div
@@ -24,7 +31,9 @@ export default function ScrollProgress() {
         shadow-[0_0_20px_rgba(168,85,247,0.6)]
       "
       style={{
-        scaleX: scrollYProgress,
+        scaleX: smooth,
+        transformOrigin: "0 0",
+        willChange: "transform, opacity",
       }}
     />
   );

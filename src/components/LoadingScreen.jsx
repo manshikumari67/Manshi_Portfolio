@@ -1,5 +1,6 @@
 import { motion, AnimatePresence } from "framer-motion";
 import { useEffect, useState } from "react";
+import { DURATION, EASE } from "../utils/animations";
 
 export default function LoadingScreen({ onComplete }) {
   const [progress, setProgress] = useState(0);
@@ -51,14 +52,8 @@ export default function LoadingScreen({ onComplete }) {
             justify-center
             overflow-hidden
           "
-          exit={{
-            opacity: 0,
-            y: -20,
-          }}
-          transition={{
-            duration: 0.6,
-            ease: [0.76, 0, 0.24, 1],
-          }}
+          exit={{ opacity: 0, y: -20 }}
+          transition={{ duration: DURATION, ease: EASE }}
         >
 
           {/* PURPLE GLOW */}
@@ -93,10 +88,7 @@ export default function LoadingScreen({ onComplete }) {
               opacity: 1,
               y: 0,
             }}
-            transition={{
-              duration: 0.6,
-              ease: [0.76, 0, 0.24, 1],
-            }}
+            transition={{ duration: DURATION, ease: EASE }}
             className="text-center relative z-10"
           >
 

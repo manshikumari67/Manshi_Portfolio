@@ -1,4 +1,5 @@
 import { motion } from "framer-motion";
+import { DURATION, EASE } from "../utils/animations";
 
 const AboutSection = () => {
   return (
@@ -63,7 +64,7 @@ const AboutSection = () => {
         <motion.div
           initial={{ opacity: 0, x: -60 }}
           whileInView={{ opacity: 1, x: 0 }}
-          transition={{ duration: 0.8 }}
+          transition={{ duration: DURATION, ease: EASE }}
           viewport={{ once: false }}
         >
 
@@ -87,7 +88,7 @@ const AboutSection = () => {
           <motion.h2
             initial={{ opacity: 0, y: 30 }}
             whileInView={{ opacity: 1, y: 0 }}
-            transition={{ delay: 0.3, duration: 0.7 }}
+            transition={{ delay: 0.3, duration: DURATION, ease: EASE }}
             viewport={{ once: false }}
             className="
               mt-5
@@ -120,7 +121,7 @@ const AboutSection = () => {
             <motion.p
               initial={{ opacity: 0, y: 25 }}
               whileInView={{ opacity: 1, y: 0 }}
-              transition={{ delay: 0.4, duration: 0.7 }}
+              transition={{ delay: 0.4, duration: DURATION, ease: EASE }}
               viewport={{ once: false }}
               className="
                 text-lg
@@ -136,7 +137,7 @@ const AboutSection = () => {
             <motion.p
               initial={{ opacity: 0, y: 25 }}
               whileInView={{ opacity: 1, y: 0 }}
-              transition={{ delay: 0.5, duration: 0.7 }}
+              transition={{ delay: 0.5, duration: DURATION, ease: EASE }}
               viewport={{ once: false }}
               className="
                 text-lg
@@ -188,14 +189,8 @@ const AboutSection = () => {
               key={index}
               initial={{ opacity: 0, y: 60 }}
               whileInView={{ opacity: 1, y: 0 }}
-              transition={{
-                delay: index * 0.15,
-                duration: 0.7,
-              }}
-              whileHover={{
-                y: -10,
-                scale: 1.02,
-              }}
+              transition={{ delay: index * 0.15, duration: DURATION, ease: EASE }}
+              whileHover={{ y: -6, scale: 1.015 }}
               viewport={{ once: false }}
               className="
                 relative
@@ -215,7 +210,7 @@ const AboutSection = () => {
                 min-h-[160px]
                 sm:min-h-[200px]
 
-                transition-all
+                transition-transform
                 duration-500
 
                 shadow-[0_20px_80px_rgba(0,0,0,0.5)]

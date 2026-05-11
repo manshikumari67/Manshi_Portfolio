@@ -1,4 +1,5 @@
 import { motion } from "framer-motion";
+import { DURATION, EASE } from "../utils/animations";
 
 const experiences = [
   {
@@ -62,7 +63,7 @@ const ExperienceSection = () => {
         <motion.div
           initial={{ opacity: 0, y: 40 }}
           whileInView={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.7 }}
+          transition={{ duration: DURATION, ease: EASE }}
           viewport={{ once: false }}
         >
 
@@ -130,25 +131,11 @@ const ExperienceSection = () => {
             {experiences.map((item, index) => (
               <motion.div
                 key={index}
-                initial={{
-                  opacity: 0,
-                  y: 60,
-                }}
-                whileInView={{
-                  opacity: 1,
-                  y: 0,
-                }}
-                transition={{
-                  duration: 0.7,
-                  delay: index * 0.2,
-                }}
+                initial={{ opacity: 0, y: 60 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                transition={{ duration: DURATION, delay: index * 0.2, ease: EASE }}
                 viewport={{ once: false }}
-                className="
-                  relative
-                  pl-6
-                  sm:pl-10
-                  md:pl-16
-                "
+                className="relative pl-6 sm:pl-10 md:pl-16"
               >
 
                 {/* TIMELINE DOT */}
@@ -193,9 +180,7 @@ const ExperienceSection = () => {
 
                 {/* CARD */}
                 <motion.div
-                  whileHover={{
-                    y: -6,
-                  }}
+                  whileHover={{ y: -4 }}
                   className="
                     group
                     relative
@@ -211,7 +196,7 @@ const ExperienceSection = () => {
 
                     p-10
 
-                    transition-all
+                    transition-transform
                     duration-500
 
                     shadow-[0_20px_80px_rgba(0,0,0,0.45)]

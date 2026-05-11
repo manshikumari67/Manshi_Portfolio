@@ -1,4 +1,5 @@
 import { motion } from "framer-motion";
+import { DURATION, EASE } from "../utils/animations";
 
 const achievements = [
   {
@@ -64,7 +65,7 @@ const Achievements = () => {
         <motion.div
           initial={{ opacity: 0, y: 40 }}
           whileInView={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.7 }}
+          transition={{ duration: DURATION, ease: EASE }}
           viewport={{ once: false }}
           className="text-center mb-24"
         >
@@ -155,8 +156,9 @@ const Achievements = () => {
               initial={{ opacity: 0, y: 60 }}
               whileInView={{ opacity: 1, y: 0 }}
               transition={{
-                duration: 0.7,
+                duration: DURATION,
                 delay: index * 0.1,
+                ease: EASE,
               }}
               viewport={{ once: false }}
               className="
@@ -168,8 +170,8 @@ const Achievements = () => {
                 border-white/10
                 bg-[#0a0a0a]
                 p-8
-                hover:-translate-y-2
-                transition-all
+                hover:-translate-y-1
+                transition-transform
                 duration-500
               "
             >
@@ -278,7 +280,7 @@ const Achievements = () => {
               key={stat.label}
               initial={{ opacity: 0, y: 40 }}
               whileInView={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.6 }}
+              transition={{ duration: DURATION, ease: EASE }}
               viewport={{ once: false }}
               className="
                 group
@@ -300,8 +302,8 @@ const Achievements = () => {
                   inset-0
                   opacity-0
                   group-hover:opacity-100
-                  transition-all
-                  duration-700
+                  transition-opacity
+                  duration-500
                   bg-gradient-to-br
                   from-purple-500/10
                   via-transparent

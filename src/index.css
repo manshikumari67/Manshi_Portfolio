@@ -29,21 +29,19 @@ body {
 
   background:
     radial-gradient(circle at top left,
-      rgba(255,255,255,0.06),
+      rgba(255, 255, 255, 0.06),
       transparent 30%),
 
     radial-gradient(circle at bottom right,
-      rgba(255,255,255,0.04),
+      rgba(255, 255, 255, 0.04),
       transparent 30%),
 
-    linear-gradient(
-      180deg,
+    linear-gradient(180deg,
       #000000 0%,
       #050505 25%,
       #0a0a0a 55%,
       #050505 80%,
-      #000000 100%
-    );
+      #000000 100%);
 
   color: var(--text-primary);
 
@@ -60,8 +58,8 @@ body::before {
   inset: 0;
 
   background-image:
-    linear-gradient(rgba(255,255,255,0.03) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(255,255,255,0.03) 1px, transparent 1px);
+    linear-gradient(rgba(255, 255, 255, 0.03) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 255, 255, 0.03) 1px, transparent 1px);
 
   background-size: 80px 80px;
 
@@ -135,24 +133,21 @@ section {
 
   box-shadow:
     0 10px 30px var(--shadow-dark),
-    inset 0 1px 1px rgba(255,255,255,0.04);
+    inset 0 1px 1px rgba(255, 255, 255, 0.04);
 
   border-radius: 24px;
 
-  transition:
-    transform 0.5s ease,
-    border-color 0.5s ease,
-    box-shadow 0.5s ease;
+  will-change: transform, opacity;
+  transition: transform 0.5s ease, border-color 0.5s ease;
 }
 
 .glass-card:hover {
   transform: translateY(-8px);
 
-  border-color: rgba(255,255,255,0.16);
+  border-color: rgba(255, 255, 255, 0.16);
 
-  box-shadow:
-    0 20px 60px rgba(0,0,0,0.8),
-    0 0 30px rgba(255,255,255,0.05);
+  /* Keep the stronger shadow but avoid animating it to reduce repaints */
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.8), 0 0 30px rgba(255, 255, 255, 0.05);
 }
 
 /* ===============================
@@ -161,21 +156,15 @@ section {
 
 .tilt-card {
   transform:
-    perspective(1400px)
-    rotateY(-8deg)
-    rotateX(3deg);
+    perspective(1400px) rotateY(-8deg) rotateX(3deg);
 
-  transition:
-    transform 0.6s ease,
-    box-shadow 0.6s ease;
+  will-change: transform;
+  transition: transform 0.6s ease;
 }
 
 .tilt-card:hover {
   transform:
-    perspective(1400px)
-    rotateY(-2deg)
-    rotateX(0deg)
-    translateY(-8px);
+    perspective(1400px) rotateY(-2deg) rotateX(0deg) translateY(-8px);
 }
 
 /* ===============================
@@ -189,11 +178,9 @@ section {
 
   border-radius: 999px;
 
-  background: linear-gradient(
-    135deg,
-    #ffffff,
-    #d4d4d8
-  );
+  background: linear-gradient(135deg,
+      #ffffff,
+      #d4d4d8);
 
   color: #000;
 
@@ -201,14 +188,15 @@ section {
 
   overflow: hidden;
 
-  transition: all 0.4s ease;
+  will-change: transform, opacity;
+  transition: transform 0.4s ease;
 }
 
 .btn-cinematic:hover {
   transform: translateY(-3px) scale(1.02);
 
   box-shadow:
-    0 10px 30px rgba(255,255,255,0.18);
+    0 10px 30px rgba(255, 255, 255, 0.18);
 }
 
 /* ===============================
@@ -216,11 +204,9 @@ section {
 ================================= */
 
 .heading-gradient {
-  background: linear-gradient(
-    180deg,
-    #ffffff 0%,
-    #a1a1aa 100%
-  );
+  background: linear-gradient(180deg,
+      #ffffff 0%,
+      #a1a1aa 100%);
 
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
