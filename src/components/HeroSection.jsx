@@ -249,7 +249,7 @@ const HeroSection = () => {
 
             {[
               {
-                value: "200+",
+                value: "300+",
                 label: "LeetCode Problems",
               },
               {
@@ -257,7 +257,7 @@ const HeroSection = () => {
                 label: "Grand Finalist",
               },
               {
-                value: "3+",
+                value: "10+",
                 label: "Projects Built",
               },
             ].map((item, index) => (
